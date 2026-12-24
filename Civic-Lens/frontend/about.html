@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About CivicLens — Smart Civic Issue Management</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <h1>About CivicLens</h1>
+        <p>Bridging the gap between citizens and municipal authorities through transparent, accountable, technology-driven public issue resolution.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container grid-2" style="align-items:center;">
+        <div>
+          <span class="section-eyebrow">Our Mission</span>
+          <h2 style="color:var(--navy-900);">Making Every Street Heard &amp; Trackable</h2>
+          <p class="text-muted">
+            Public infrastructure problems often go unresolved due to fragmented communication channels, missing location data, and lack of visibility into repair status.
+          </p>
+          <p class="text-muted">
+            <strong>CivicLens</strong> provides a single digital platform where citizens can report issues with photo evidence and precise map coordinates, administrators can triage and assign teams using smart duplicate detection and analytics, and field workers can verify fixes with before-and-after photos.
+          </p>
+          <div class="flex gap-1 mt-2 flex-wrap">
+            <a href="/report" class="btn btn-primary">Report an Issue</a>
+            <a href="/track" class="btn btn-secondary">Track a Complaint</a>
+          </div>
+        </div>
+        <div class="card">
+          <h3 style="color:var(--navy-900);">Smart Platform Capabilities</h3>
+          <ul style="padding-left:1.2rem;color:var(--text-secondary);line-height:1.9;margin:0;">
+            <li><strong>Automatic Complaint ID:</strong> Every submission gets a unique traceable code (e.g. <code>CL-2026-0001</code>).</li>
+            <li><strong>Suspected Duplicate Flagging:</strong> Nearby reports in the same category (within 250 m) are automatically flagged for admin review — never auto-merged.</li>
+            <li><strong>Interactive Map Pinning:</strong> Leaflet.js and OpenStreetMap let citizens drop pins or capture GPS location.</li>
+            <li><strong>Role-Based Portals:</strong> Dedicated dashboards for Citizens, Administrators, and Field Workers.</li>
+            <li><strong>Before &amp; After Verification:</strong> Field workers attach photographic proof of completed repairs.</li>
+            <li><strong>Live Analytics &amp; Notifications:</strong> Real-time SQLite statistics, Chart.js charts, and citizen status alerts.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Three Connected Roles</span>
+          <h2>Built for Collaborative Civic Governance</h2>
+          <p>Each role has secure, password-hashed authentication and strict server-side access control.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <h3 style="color:var(--blue-700);">Citizens</h3>
+            <p class="text-muted mb-0">Register an account, submit detailed complaints with images and GPS coordinates, track live status timelines, receive status notifications, and review complaint history.</p>
+          </div>
+          <div class="card">
+            <h3 style="color:var(--indigo-text);">Municipal Administrators</h3>
+            <p class="text-muted mb-0">View all complaints and uploaded photos, filter by category/status/priority, review suspected duplicates, manage field workers, assign tasks, and monitor Chart.js analytics.</p>
+          </div>
+          <div class="card">
+            <h3 style="color:var(--success-text);">Field Workers</h3>
+            <p class="text-muted mb-0">Access assigned work orders with exact map locations, post progress notes, update status from Assigned to In Progress or Resolved, and upload before-and-after photos.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Architecture</span>
+          <h2>Technology Stack</h2>
+        </div>
+        <div class="grid-4">
+          <div class="card text-center">
+            <h4>Frontend</h4>
+            <p class="text-muted mb-0" style="font-size:0.88rem;">HTML5, CSS3 &amp; Vanilla JavaScript</p>
+          </div>
+          <div class="card text-center">
+            <h4>Backend</h4>
+            <p class="text-muted mb-0" style="font-size:0.88rem;">Python Flask with REST APIs &amp; RBAC</p>
+          </div>
+          <div class="card text-center">
+            <h4>Database</h4>
+            <p class="text-muted mb-0" style="font-size:0.88rem;">Normalized SQLite with Foreign Keys</p>
+          </div>
+          <div class="card text-center">
+            <h4>Maps &amp; Charts</h4>
+            <p class="text-muted mb-0" style="font-size:0.88rem;">Leaflet.js, OpenStreetMap &amp; Chart.js</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="/js/api.js"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => CivicLens.initSession('/about'));</script>
+</body>
+</html>

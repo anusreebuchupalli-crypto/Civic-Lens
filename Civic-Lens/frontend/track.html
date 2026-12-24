@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Track Complaint — CivicLens</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <h1>Track Complaint Status</h1>
+        <p>Enter your unique CivicLens Complaint ID to view real-time status, assigned team details, map pin, and before-and-after repair updates.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container" style="max-width:980px;">
+        <div class="card mb-3">
+          <form id="track-form" class="flex gap-1 flex-wrap" style="align-items:center;">
+            <input type="text" id="track-code-input" class="form-control" style="flex:1;min-width:220px;font-size:1rem;font-weight:600;text-transform:uppercase;" placeholder="Enter Complaint ID (e.g. CL-2026-0001)" required>
+            <button type="submit" class="btn btn-primary btn-lg" id="track-submit-btn">Check Status</button>
+          </form>
+        </div>
+
+        <div id="track-alert" class="hidden"></div>
+
+        <div id="track-result" class="hidden">
+          <div class="card mb-2">
+            <div class="flex items-center justify-between flex-wrap gap-2 mb-1">
+              <div>
+                <span class="code-chip" id="res-code"></span>
+                <h2 id="res-title" style="margin-top:0.5rem;color:var(--navy-900);"></h2>
+              </div>
+              <div class="flex gap-1 flex-wrap items-center">
+                <span id="res-status-badge"></span>
+                <span id="res-priority-badge"></span>
+              </div>
+            </div>
+
+            <div id="res-duplicate-banner" class="alert alert-warning mt-1 hidden"></div>
+
+            <!-- 5-Step Progress Stepper -->
+            <div id="res-stepper"></div>
+
+            <div class="grid-2 mt-2" style="align-items:start;">
+              <div>
+                <p style="font-size:0.9rem;"><strong>Category:</strong> <span id="res-category"></span></p>
+                <p style="font-size:0.9rem;"><strong>Location:</strong> <span id="res-location"></span></p>
+                <p style="font-size:0.9rem;"><strong>Description:</strong> <span id="res-description" class="text-muted"></span></p>
+                <p style="font-size:0.9rem;"><strong>Submitted:</strong> <span id="res-created"></span></p>
+                <p style="font-size:0.9rem;"><strong>Last Updated:</strong> <span id="res-updated"></span></p>
+                <p style="font-size:0.9rem;" id="res-resolved-row" class="hidden"><strong>Resolved On:</strong> <span id="res-resolved"></span></p>
+                <p style="font-size:0.9rem;"><strong>Assigned Worker:</strong> <span id="res-worker"></span></p>
+              </div>
+              <div>
+                <div id="res-image-wrap" class="mb-2 hidden">
+                  <div class="form-label">Submitted Issue Photo</div>
+                  <img id="res-image" alt="Complaint photo" style="width:100%;max-height:240px;object-fit:cover;border-radius:10px;border:1px solid var(--border);cursor:pointer;">
+                </div>
+                <div id="res-map-wrap" class="hidden">
+                  <div class="form-label">Pinned Location</div>
+                  <div id="track-map" class="map-frame map-sm"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="color:var(--navy-900);margin-bottom:1rem;">Status History &amp; Before/After Progress</h3>
+            <div id="res-timeline"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/track.js"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Field Worker Portal — CivicLens</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container flex items-center justify-between flex-wrap gap-2">
+        <div>
+          <h1>Field Worker Portal</h1>
+          <p id="worker-welcome">View assigned civic issues, post progress updates, and upload before-and-after repair photos.</p>
+        </div>
+        <button type="button" id="btn-refresh-worker" class="btn btn-white btn-sm">Refresh Tasks</button>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <!-- KPI Cards -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div>
+              <div class="kpi-label">Total Assigned</div>
+              <div class="kpi-value" id="w-stat-total">0</div>
+            </div>
+            <div class="icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div>
+              <div class="kpi-label">Awaiting Start</div>
+              <div class="kpi-value" style="color:var(--warning-text);" id="w-stat-assigned">0</div>
+            </div>
+            <div class="icon-box amber">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div>
+              <div class="kpi-label">In Progress</div>
+              <div class="kpi-value" style="color:var(--blue-700);" id="w-stat-progress">0</div>
+            </div>
+            <div class="icon-box indigo">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div>
+              <div class="kpi-label">Resolved</div>
+              <div class="kpi-value" style="color:var(--success-text);" id="w-stat-resolved">0</div>
+            </div>
+            <div class="icon-box green">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-between items-center flex-wrap gap-1 mb-2">
+          <h3 style="margin:0;color:var(--navy-900);">Assigned Complaints</h3>
+          <select id="w-filter-status" class="form-select" style="width:auto;">
+            <option value="">All Assigned Tasks</option>
+            <option value="Assigned">Assigned</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Resolved">Resolved</option>
+          </select>
+        </div>
+
+        <div id="worker-tasks-container"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Update Progress Modal -->
+  <div id="worker-update-modal" class="modal-backdrop hidden">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h3 id="wum-title">Update Work Progress</h3>
+        <button type="button" class="modal-close" id="wum-close">&times;</button>
+      </div>
+      <div class="modal-body" id="wum-body"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="wum-close-btn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="site-footer"></div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/worker.js"></script>
+</body>
+</html>

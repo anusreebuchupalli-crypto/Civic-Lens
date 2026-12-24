@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Citizen Dashboard — CivicLens</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container flex items-center justify-between flex-wrap gap-2">
+        <div>
+          <h1>Citizen Dashboard</h1>
+          <p id="citizen-welcome">Track your submitted civic complaints and status notifications.</p>
+        </div>
+        <a href="/report" class="btn btn-white">+ Report New Issue</a>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <!-- KPI Cards -->
+        <div class="kpi-grid" style="grid-template-columns:repeat(3,1fr);">
+          <div class="kpi-card">
+            <div>
+              <div class="kpi-label">My Total Complaints</div>
+              <div class="kpi-value" id="c-stat-total">0</div>
+            </div>
+            <div class="icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div>
+              <div class="kpi-label">Active / Pending</div>
+              <div class="kpi-value" style="color:var(--warning-text);" id="c-stat-active">0</div>
+            </div>
+            <div class="icon-box amber">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div>
+              <div class="kpi-label">Resolved</div>
+              <div class="kpi-value" style="color:var(--success-text);" id="c-stat-resolved">0</div>
+            </div>
+            <div class="icon-box green">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+          <button type="button" class="tab-btn active" data-tab="history">My Complaint History <span class="tab-count" id="tab-count-complaints">0</span></button>
+          <button type="button" class="tab-btn" data-tab="notifications">Notifications <span class="tab-count" id="tab-count-notifs">0</span></button>
+        </div>
+
+        <!-- Complaint History Panel -->
+        <div id="panel-history">
+          <div class="flex gap-1 flex-wrap mb-2">
+            <select id="c-filter-status" class="form-select" style="width:auto;">
+              <option value="">All Statuses</option>
+            </select>
+            <select id="c-filter-category" class="form-select" style="width:auto;">
+              <option value="">All Categories</option>
+            </select>
+          </div>
+          <div id="citizen-complaints-container"></div>
+        </div>
+
+        <!-- Notifications Panel -->
+        <div id="panel-notifications" class="hidden">
+          <div class="flex justify-between items-center mb-2">
+            <h3 style="margin:0;color:var(--navy-900);">Status Updates &amp; Alerts</h3>
+            <button type="button" id="btn-mark-all-read" class="btn btn-secondary btn-sm">Mark All as Read</button>
+          </div>
+          <div id="citizen-notifs-container"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Detail Modal -->
+  <div id="citizen-detail-modal" class="modal-backdrop hidden">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h3 id="cdm-title">Complaint Details</h3>
+        <button type="button" class="modal-close" id="cdm-close">&times;</button>
+      </div>
+      <div class="modal-body" id="cdm-body"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="cdm-close-btn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="site-footer"></div>
+  <script src="/js/api.js"></script>
+  <script src="/js/citizen.js"></script>
+</body>
+</html>

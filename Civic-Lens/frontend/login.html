@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login &amp; Register — CivicLens</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="auth-wrapper">
+    <div class="auth-card">
+      <div class="text-center mb-2">
+        <h2 style="color:var(--navy-900);" id="auth-heading">Welcome to CivicLens</h2>
+        <p class="text-muted mb-0" style="font-size:0.9rem;" id="auth-subheading">Sign in to access your portal</p>
+      </div>
+
+      <div id="auth-alert" class="hidden"></div>
+
+      <!-- Mode Switcher (Login / Citizen Register) -->
+      <div class="tabs" style="justify-content:center;margin-bottom:1.1rem;" id="auth-mode-tabs">
+        <button type="button" class="tab-btn active" data-mode="login">Login</button>
+        <button type="button" class="tab-btn" data-mode="register">Citizen Register</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="login-form">
+        <label class="form-label">Select Portal Role</label>
+        <div class="role-selector" id="role-selector">
+          <button type="button" class="role-btn active" data-role="citizen">Citizen</button>
+          <button type="button" class="role-btn" data-role="admin">Admin</button>
+          <button type="button" class="role-btn" data-role="worker">Field Worker</button>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="login-email">Email Address <span class="req">*</span></label>
+          <input type="email" id="login-email" class="form-control" placeholder="name@example.com" required autocomplete="email">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="login-password">Password <span class="req">*</span></label>
+          <input type="password" id="login-password" class="form-control" placeholder="Enter your password" required autocomplete="current-password">
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width:100%;" id="login-submit-btn">Sign In</button>
+
+        <div id="staff-hint" class="alert alert-info mt-2 mb-0 hidden" style="font-size:0.81rem;">
+          <div>
+            <strong>Demo Staff Portal:</strong> Default staff accounts are created by <code>database/init_db.py</code>. See <code>README.md</code> for local setup credentials.
+          </div>
+        </div>
+      </form>
+
+      <!-- Citizen Register Form -->
+      <form id="register-form" class="hidden">
+        <div class="form-group">
+          <label class="form-label" for="reg-name">Full Name <span class="req">*</span></label>
+          <input type="text" id="reg-name" class="form-control" placeholder="e.g. Ananya Sharma" required minlength="2">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="reg-email">Email Address <span class="req">*</span></label>
+          <input type="email" id="reg-email" class="form-control" placeholder="you@example.com" required autocomplete="email">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="reg-phone">Phone Number</label>
+            <input type="tel" id="reg-phone" class="form-control" placeholder="Optional">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reg-address">Ward / Area</label>
+            <input type="text" id="reg-address" class="form-control" placeholder="Optional">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="reg-password">Password <span class="req">*</span></label>
+          <input type="password" id="reg-password" class="form-control" placeholder="Minimum 6 characters" required minlength="6" autocomplete="new-password">
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;" id="reg-submit-btn">Create Citizen Account</button>
+      </form>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>

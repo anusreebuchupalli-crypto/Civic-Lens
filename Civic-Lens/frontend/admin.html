@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — CivicLens</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container flex items-center justify-between flex-wrap gap-2">
+        <div>
+          <h1>Admin Control Dashboard</h1>
+          <p id="admin-welcome">Manage complaints, review duplicate flags, assign field workers, and monitor analytics.</p>
+        </div>
+        <button type="button" id="btn-refresh-admin" class="btn btn-white btn-sm">Refresh Data</button>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <!-- KPI Cards -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div>
+              <div class="kpi-label">Total Complaints</div>
+              <div class="kpi-value" id="a-stat-total">0</div>
+              <div class="kpi-sub" id="a-stat-rate">0% resolved</div>
+            </div>
+            <div class="icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div>
+              <div class="kpi-label">Pending Issues</div>
+              <div class="kpi-value" style="color:var(--warning-text);" id="a-stat-pending">0</div>
+              <div class="kpi-sub" id="a-stat-high">0 high priority open</div>
+            </div>
+            <div class="icon-box amber">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div>
+              <div class="kpi-label">Resolved Complaints</div>
+              <div class="kpi-value" style="color:var(--success-text);" id="a-stat-resolved">0</div>
+              <div class="kpi-sub" id="a-stat-citizens">0 registered citizens</div>
+            </div>
+            <div class="icon-box green">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div>
+              <div class="kpi-label">Duplicate Flags</div>
+              <div class="kpi-value" style="color:#c2410c;" id="a-stat-dups">0</div>
+              <div class="kpi-sub" id="a-stat-workers">0 active field workers</div>
+            </div>
+            <div class="icon-box red">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+          <button type="button" class="tab-btn active" data-tab="complaints">All Complaints</button>
+          <button type="button" class="tab-btn" data-tab="analytics">Analytics &amp; Charts</button>
+          <button type="button" class="tab-btn" data-tab="map">Issues Map</button>
+          <button type="button" class="tab-btn" data-tab="workers">Field Workers</button>
+        </div>
+
+        <!-- Complaints Panel -->
+        <div id="panel-complaints">
+          <div class="filter-bar">
+            <input type="text" id="a-filter-search" class="form-control" placeholder="Search ID, title, location, citizen...">
+            <select id="a-filter-category" class="form-select">
+              <option value="">All Categories</option>
+            </select>
+            <select id="a-filter-status" class="form-select">
+              <option value="">All Statuses</option>
+            </select>
+            <select id="a-filter-priority" class="form-select">
+              <option value="">All Priorities</option>
+              <option value="High">High</option>
+              <option value="Medium">Medium</option>
+              <option value="Low">Low</option>
+            </select>
+            <label class="flex items-center gap-1" style="font-size:0.84rem;font-weight:600;white-space:nowrap;cursor:pointer;">
+              <input type="checkbox" id="a-filter-dups"> Duplicates Only
+            </label>
+          </div>
+          <div id="admin-complaints-table"></div>
+        </div>
+
+        <!-- Analytics Panel -->
+        <div id="panel-analytics" class="hidden">
+          <div class="charts-grid">
+            <div class="chart-card">
+              <h3>Complaints by Category</h3>
+              <div class="chart-canvas-wrap"><canvas id="chart-category"></canvas></div>
+            </div>
+            <div class="chart-card">
+              <h3>Complaints by Status</h3>
+              <div class="chart-canvas-wrap"><canvas id="chart-status"></canvas></div>
+            </div>
+            <div class="chart-card">
+              <h3>Complaints by Priority</h3>
+              <div class="chart-canvas-wrap"><canvas id="chart-priority"></canvas></div>
+            </div>
+            <div class="chart-card">
+              <h3>Monthly Submissions vs Resolved</h3>
+              <div class="chart-canvas-wrap"><canvas id="chart-trend"></canvas></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Map Panel -->
+        <div id="panel-map" class="hidden">
+          <div class="card">
+            <div class="flex items-center justify-between flex-wrap gap-1 mb-2">
+              <h3 style="margin:0;color:var(--navy-900);">Geospatial Complaint Overview</h3>
+              <span class="text-muted" style="font-size:0.84rem;" id="admin-map-count"></span>
+            </div>
+            <div id="admin-map" class="map-frame map-lg"></div>
+          </div>
+        </div>
+
+        <!-- Field Workers Panel -->
+        <div id="panel-workers" class="hidden">
+          <div class="grid-2" style="grid-template-columns:1.4fr 0.9fr;align-items:start;">
+            <div>
+              <h3 style="color:var(--navy-900);margin-bottom:0.85rem;">Registered Field Workers</h3>
+              <div id="admin-workers-table"></div>
+            </div>
+            <div class="card">
+              <h3 style="color:var(--navy-900);margin-bottom:0.9rem;">Add New Field Worker</h3>
+              <form id="add-worker-form">
+                <div class="form-group">
+                  <label class="form-label" for="w-name">Full Name <span class="req">*</span></label>
+                  <input type="text" id="w-name" class="form-control" required minlength="2">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="w-email">Email <span class="req">*</span></label>
+                  <input type="email" id="w-email" class="form-control" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="w-phone">Phone</label>
+                  <input type="tel" id="w-phone" class="form-control">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="w-dept">Department <span class="req">*</span></label>
+                  <input type="text" id="w-dept" class="form-control" placeholder="e.g. Roads & Drainage" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="w-spec">Specialization</label>
+                  <input type="text" id="w-spec" class="form-control" placeholder="e.g. Potholes, Streetlights">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="w-pass">Initial Password <span class="req">*</span></label>
+                  <input type="password" id="w-pass" class="form-control" minlength="6" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%;">Create Field Worker</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Complaint Management Modal -->
+  <div id="admin-manage-modal" class="modal-backdrop hidden">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h3 id="amm-title">Manage Complaint</h3>
+        <button type="button" class="modal-close" id="amm-close">&times;</button>
+      </div>
+      <div class="modal-body" id="amm-body"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="amm-close-btn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="site-footer"></div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>
